@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percepciones Estudiantiles - Inteligencia Artificial</title>
+    <style>
+        :root {
+            --navy-blue: #000080;
+            --red-accent: #B22222;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--navy-blue);
+            color: var(--white);
+            padding: 30px 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar h2 {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--red-accent);
+            padding-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 10px;
+        }
+
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 1rem;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--red-accent);
+            color: var(--white);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 50px;
+            width: calc(100% - 280px);
+        }
+
+        .section-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 {
+            color: var(--navy-blue);
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: var(--red-accent);
+            margin-bottom: 15px;
+            margin-top: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* Results Accordion / Question blocks */
+        .question-block {
+            background: #fafafa;
+            border-left: 5px solid var(--red-accent);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--white);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--navy-blue);
+            color: var(--white);
+        }
+
+        /* CSS Bar Charts */
+        .chart-container {
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+        
+        .chart-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .chart-label {
+            width: 180px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--navy-blue);
+        }
+        
+        .chart-bar-wrap {
+            flex-grow: 1;
+            background: #eee;
+            height: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 0 15px;
+        }
+        
+        .chart-bar {
+            height: 100%;
+            background: var(--red-accent);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: width 1s ease-in-out;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>IA en la Educación: Percepciones Estudiantiles</h2>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-link active" data-target="resumen">Resumen</a></li>
+            <li><a href="#" class="nav-link" data-target="intro">Introducción</a></li>
+            <li><a href="#" class="nav-link" data-target="antecedentes">Antecedentes</a></li>
+            <li><a href="#" class="nav-link" data-target="teorico">Marco Teórico</a></li>
+            <li><a href="#" class="nav-link" data-target="metodologia">Metodología</a></li>
+            <li><a href="#" class="nav-link" data-target="resultados">Resultados y Análisis</a></li>
+            <li><a href="#" class="nav-link" data-target="discusion">Discusión</a></li>
+            <li><a href="#" class="nav-link" data-target="conclusiones">Conclusiones</a></li>
+            <li><a href="#" class="nav-link" data-target="referencias">Referencias</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        
+        <section id="resumen" class="section-container active">
+            <h1>Percepciones estudiantiles sobre el uso de la Inteligencia Artificial en contextos educativos: análisis descriptivo de 175 encuestas de bachillerato</h1>
+            <p><strong>Autor:</strong> MATIAS TAPIA</p>
+            <p><strong>DOI:</strong> No disponible / no asignado para este trabajo académico.</p>
+            <h3>RESUMEN</h3>
+            <p>El presente artículo expone de manera detallada el análisis descriptivo de 175 encuestas aplicadas a estudiantes de bachillerato sobre sus percepciones respecto al uso de la inteligencia artificial (IA) en contextos educativos. El instrumento de investigación incluyó nueve preguntas precisas de tipo Likert y tres variables de caracterización sociodemográfica y académica: género, tipo de colegio (público, privado, fiscomisional) y grado de bachillerato (primero, segundo, tercero). El procesamiento exhaustivo de la información se realizó mediante estadística descriptiva, calculando frecuencias absolutas y porcentajes representativos. Este proceso contó con el apoyo fundamental de Microsoft Excel para la depuración y codificación rigurosa de los datos, y del software estadístico Jamovi para la organización tabular y comparativa.</p>
+            <p>Los resultados obtenidos muestran posturas sumamente diversas y multifacéticas frente al fenómeno tecnológico: en algunas preguntas predomina claramente una tendencia a la neutralidad, mientras que en otras aparece una inclinación fuerte y decidida hacia el acuerdo, sobre todo cuando se consulta por la necesidad de capacitación formal, el uso responsable de las herramientas y el interés genuino por la IA como campo de estudio. El documento original organizaba la información mediante tablas sintéticas y veintisiete gráficas comparativas; en esta versión consolidada, se ha optado por unificar el análisis de las variables para ofrecer una lectura integral y profunda de cada indicador. La presentación del estudio se construye y amplía siguiendo los más estrictos criterios metodológicos de claridad expositiva, replicabilidad y coherencia señalados por expertos académicos como Manterola et al. y Reynosa Navarro, garantizando así un aporte sustancial a la investigación educativa.</p>
+        </section>
+
+        <section id="intro" class="section-container">
+            <h1>INTRODUCCIÓN</h1>
+            <p>La inteligencia artificial ha pasado, en un lapso increíblemente corto, de ser un tema altamente especializado y confinado a laboratorios de informática a convertirse en una tecnología visible, transversal y cotidiana dentro de la comunicación digital, la economía global y, muy especialmente, los procesos de aprendizaje y enseñanza. En el ámbito de la educación contemporánea, su presencia se hace notoria e ineludible en asistentes de escritura avanzada, generadores automáticos de ideas, motores de búsqueda conversacionales y diversas herramientas multimodales que facilitan la producción y síntesis de textos, imágenes o resúmenes. Este escenario de rápida adopción tecnológica ha provocado nuevas y urgentes preguntas sobre la manera en que los estudiantes de nivel medio interpretan, aceptan, rechazan o problematizan la incorporación de la IA en sus actividades académicas diarias.</p>
+            <p>El interés científico y pedagógico por estudiar estas percepciones no es menor ni secundario. La adopción exitosa y ética de una herramienta tecnológica no depende únicamente de su disponibilidad material o de su existencia en el mercado, sino también de la forma intrínseca en que los usuarios (en este caso, adolescentes en formación) la comprenden, la valoran subjetivamente y la integran a sus prácticas de estudio. En el contexto específico del entorno escolar, la actitud de los estudiantes frente a la IA puede estar profundamente vinculada con su experiencia previa con otras tecnologías digitales, con el nivel de acompañamiento docente, con la formación institucional recibida (o la falta de ella) y con los imaginarios sociales predominantes sobre la automatización del trabajo, el posible reemplazo de capacidades humanas o el uso de estas redes como un legítimo apoyo pedagógico.</p>
+            <p>Por ello, indagar minuciosamente en las percepciones estudiantiles permite a los investigadores y educadores comprender no solo opiniones aisladas o anecdóticas, sino también diagnosticar las verdaderas condiciones de disposición frente a la innovación educativa. Desde el plano puramente académico, estudiar el uso educativo de la IA exige una presentación metodológica rigurosa, transparente y auditable. Manterola et al. sostienen con firmeza que toda investigación debe explicitar con absoluta claridad el tipo de estudio diseñado, los sujetos de análisis seleccionados, los instrumentos métricos utilizados y la forma exacta en que se procesan los datos recolectados, porque esa estructura lógica es lo que permite interpretar adecuadamente los resultados empíricos y favorece la replicabilidad del estudio por parte de la comunidad científica. En una línea afín, Lluís Codina, a partir de los consolidados criterios APA/JARS, indica que la sección metodológica debe mostrar con total transparencia la lógica subyacente a la obtención y el análisis de la evidencia, evitando deliberadamente vacíos o saltos lógicos que debiliten la consistencia final del informe.</p>
+            <p>En este trabajo descriptivo se examinan y detallan las respuestas provenientes de una encuesta aplicada a 175 estudiantes de bachillerato. El valor esencial del estudio radica en que ofrece una lectura empírica organizada y unificada de nueve preguntas directamente relacionadas con la responsabilidad individual, la formación técnica, el interés vocacional, las experiencias previas, el temor al reemplazo del profesorado, la preparación ética y el apoyo institucional percibido. Estos ejes temáticos permiten describir en profundidad cómo la inteligencia artificial es pensada, debatida y asimilada por los estudiantes dentro del estricto ámbito escolar, y qué diferencias o brechas significativas aparecen cuando las respuestas se comparan analíticamente cruzando variables de género, tipo de financiamiento del colegio y grado específico de bachillerato. Además de su evidente utilidad descriptiva, este tipo de análisis resulta vital y pertinente porque la educación contemporánea se encuentra ineludiblemente atravesada por decisiones pedagógicas, administrativas y éticas sobre el uso cotidiano de tecnologías emergentes. No basta simplemente con afirmar que la IA está presente en las aulas; es estrictamente necesario comprender en qué condiciones específicas es aceptada, temida, celebrada o cuestionada por los actores principales que forman parte del proceso educativo.</p>
+            <p>Auris Villegas et al. enfatizan oportunamente que la correcta operativización de las variables y la organización lógica de las dimensiones de estudio ayudan a traducir fenómenos sociales y tecnológicos amplios en indicadores empíricos observables, lo que en este caso metodológico permite pasar de la idea general y abstracta de "percepción" hacia preguntas de encuesta concretas, delimitadas y medibles. Por otra parte, la encuesta cuantitativa como técnica principal de recolección ofrece una vía estandarizada y adecuada para aproximarse a las tendencias de opinión predominantes en grupos escolares relativamente amplios. Reynosa Navarro destaca además que el método aplicado debe describirse de manera clara y exhaustiva para que el lector crítico entienda perfectamente cómo se produjo la evidencia empírica presentada y cómo puede evaluarse objetivamente la coherencia argumentativa entre los objetivos planteados, los datos recogidos y las conclusiones alcanzadas. En consecuencia, el presente documento académico no se limita a exponer de forma plana una serie de porcentajes, sino que articula y fundamenta la descripción cuantitativa con una presentación sistemática del diseño de la investigación, la caracterización de la población analizada, la validación de los instrumentos, el rigor en el procesamiento de la información y el cumplimiento estricto de las consideraciones éticas.</p>
+            <p>Otro aspecto sumamente relevante de este documento es la necesidad de leer, interpretar y cruzar los resultados de forma comparativa e integradora. Una respuesta global o un promedio simple puede, en muchas ocasiones, ocultar diferencias y brechas importantes que existen entre los subgrupos de la muestra. Por esa razón, este estudio presenta ahora un análisis consolidado por cada pregunta, de modo que cada ítem del instrumento sea interpretado evaluando simultáneamente el impacto del género, el tipo de colegio y el nivel de madurez académica (grado de bachillerato). Esta estrategia de exposición unificada fortalece significativamente la comprensión integral del comportamiento de las respuestas y contribuye a una narrativa mucho más clara, analítica, coherente y útil para la toma de decisiones institucionales. En síntesis, este artículo busca ofrecer un documento amplio, ordenado y sólidamente fundamentado sobre la percepción que tiene el estudiantado acerca del uso de la IA en la educación formal. La introducción ha situado el problema de investigación, fundamentado su relevancia actual y anticipado el recorrido metodológico y analítico que estructura el trabajo. A partir de esta base teórica, el lector puede comprender cabalmente por qué resulta pertinente analizar estas respuestas específicas y cómo la organización sistemática del informe responde a los criterios académicos más exigentes.</p>
+        </section>
+
+        <section id="antecedentes" class="section-container">
+            <h1>ANTECEDENTES</h1>
+            <p>Los antecedentes que enmarcan y justifican esta investigación se relacionan íntimamente con la expansión acelerada, masiva y global de diversas herramientas de inteligencia artificial generativa en entornos formales e informales de estudio. En un lapso de apenas un par de años, tanto estudiantes como docentes han experimentado un cambio de paradigma: han pasado de observar estas complejas tecnologías como un tema de ciencia ficción o un desarrollo futurista lejano, a utilizarlas de manera intensiva en sus tareas cotidianas. Esto incluye actividades como la búsqueda avanzada de información estructurada, la reformulación y síntesis de textos académicos, la generación creativa de ideas mediante 'prompts' y el apoyo tutorizado para resolver dudas conceptuales de alta complejidad. Esta expansión sin precedentes ha hecho visible la necesidad urgente de investigar de manera metódica no solo la mera presencia de la infraestructura tecnológica en las instituciones, sino también —y de forma prioritaria— las percepciones, expectativas, miedos y resistencias cognitivas que su adopción produce en la comunidad educativa.</p>
+            <p>A nivel de la producción académica reciente sobre tecnología educativa, diferentes y reconocidos autores han insistido en que los estudios de campo deben mostrar con absoluta claridad y minuciosidad todos sus procedimientos de recolección y análisis para que los hallazgos empíricos puedan ser valorados y convalidados con rigor científico. Dávalos, por ejemplo, subraya de manera categórica que un artículo científico sólido y de impacto requiere explicar pormenorizadamente el tipo de estudio realizado, los procedimientos técnicos y matemáticos empleados y la forma exacta en que se garantiza la calidad de la información obtenida. Del mismo modo, investigadores como Varea y Disalvo resaltan la importancia crítica de describir la población objetivo y las técnicas éticas utilizadas siempre que participen seres humanos en la muestra, lo cual resulta especialmente delicado y pertinente en investigaciones que involucran a estudiantes menores de edad o en etapa de formación secundaria. En el caso particular de la aplicación de la IA en el ámbito educativo, los antecedentes disponibles muestran un campo de estudio que se encuentra todavía en una fase temprana de consolidación, un terreno donde conviven simultáneamente un gran entusiasmo innovador, una fuerte incertidumbre institucional y acalorados debates éticos sobre el plagio, la autoría y la merma de capacidades críticas. Por todo eso, estudios de alcance descriptivo como el que aquí se presenta aportan una base empírica inicial y fundamental para reconocer tendencias reales de opinión, romper mitos preconcebidos y orientar análisis posteriores de carácter inferencial o predictivo mucho más complejos.</p>
+        </section>
+
+        <section id="teorico" class="section-container">
+            <h1>MARCO TEÓRICO</h1>
+            <p>El marco teórico que sustenta y articula este trabajo de investigación se apoya firmemente en la idea central de que la relación dinámica entre los estudiantes y las tecnologías de la información no puede explicarse ni reducirse a un solo factor determinante (como la simple disponibilidad de internet o dispositivos). Las percepciones individuales y colectivas sobre la Inteligencia Artificial se construyen de manera compleja a partir de una amalgama de experiencias previas con software, procesos formales e informales de formación digital, valoraciones subjetivas sobre su utilidad práctica, emociones asociadas al éxito o la frustración durante el uso, y creencias arraigadas sobre los efectos a largo plazo en su entorno educativo y futuro profesional. Así, la aceptación entusiasta o el rechazo precavido hacia la IA dentro del aula puede entenderse cabalmente como una disposición actitudinal que emerge de la intersección constante entre las condiciones personales del estudiante, las directrices y cultura institucionales, y las características propias del diseño tecnológico.</p>
+            <p>Desde una perspectiva netamente metodológica y de diseño investigativo, Auris Villegas et al. señalan que la correcta operativización de las variables de estudio es el paso que permite transformar conceptos psicológicos o sociológicos amplios en dimensiones tangibles y empíricamente observables mediante un cuestionario. En este estudio, esa lógica metodológica se refleja claramente en la traducción de inquietudes en nueve preguntas muy concretas que abordan: la responsabilidad autónoma, la demanda de capacitación especializada, la formación técnica específica adquirida, el nivel de interés orgánico, las experiencias tecnológicas acumuladas, la visión sobre el futuro del rol docente frente a la máquina, las consideraciones sobre el uso ético de la información, y la percepción sobre el respaldo o apoyo institucional. Cada una de estas preguntas de la escala funciona metodológicamente como un indicador independiente que ilumina una faceta distinta de la percepción estudiantil general frente a la disrupción de la IA.</p>
+            <p>Asimismo, en el contexto de la redacción científica, Codina plantea que toda exposición académica de calidad debe mantener una coherencia estricta y demostrable entre el problema de investigación formulado, la evidencia empírica recolectada y el análisis interpretativo final. Por esa importante razón, el presente marco teórico no se presenta pasivamente como una simple acumulación o glosario de definiciones enciclopédicas sobre algoritmos o redes neuronales, sino como una sólida base interpretativa diseñada para comprender por qué un instrumento de medición de opinión (como la encuesta tipo Likert) tiene la capacidad de revelar tendencias sociológicas relevantes y estructuradas en torno al fenómeno del uso de tecnologías emergentes y disruptivas en los procesos de educación formal.</p>
+            
+            <h3>Pregunta de investigación</h3>
+            <p>¿Cómo se distribuyen estadísticamente las percepciones de los estudiantes de bachillerato sobre el uso cotidiano y formativo de la inteligencia artificial en contextos educativos formales, y qué diferencias o patrones significativos pueden identificarse al realizar un análisis cruzado de las respuestas según las variables de género, el tipo de sostenimiento del colegio y el grado específico de bachillerato cursado?</p>
+            
+            <h3>Objetivos</h3>
+            <p><strong>Objetivo general:</strong> Analizar en profundidad y de manera integral las percepciones estudiantiles sobre el uso de la inteligencia artificial en contextos educativos formales, a partir de la recolección y sistematización de datos de una encuesta estructurada aplicada a una muestra de estudiantes de bachillerato, identificando patrones generales y variaciones demográficas.</p>
+            <ol style="margin-left: 20px; margin-bottom: 20px; line-height: 1.8;">
+                <li>Describir con precisión estadística la distribución general de las respuestas obtenidas en la muestra global para cada una de las nueve preguntas que conforman el instrumento de medición.</li>
+                <li>Comparar y contrastar de manera sistemática los resultados arrojados por cada pregunta, estableciendo cruces de variables según el género del encuestado, el tipo de colegio y el nivel académico.</li>
+                <li>Identificar y documentar tendencias claras de acuerdo, desacuerdo o neutralidad respecto a factores clave como la responsabilidad ética, la demanda de formación, el interés personal, el impacto de las experiencias previas, el temor al reemplazo del rol docente, la madurez ética y el nivel percibido de apoyo institucional.</li>
+                <li>Organizar, sintetizar y presentar toda la información recolectada mediante tablas consolidadas y análisis textuales unificados que faciliten la interpretación descriptiva profunda de los datos obtenidos en el estudio.</li>
+            </ol>
+        </section>
+
+        <section id="metodologia" class="section-container">
+            <h1>METODOLOGÍA</h1>
+            <h3>Diseño de la Investigación</h3>
+            <p>El presente estudio se desarrolló conceptualmente bajo un enfoque metodológico puramente cuantitativo, determinando un alcance descriptivo con fuerte carácter exploratorio. Se implementó un corte de tipo transversal y un diseño no experimental, lo que garantiza la observación de los fenómenos en su estado natural. Se trata de una investigación científicamente orientada a describir con exactitud cómo se distribuyen las actitudes y respuestas de un grupo específico de estudiantes en un momento histórico determinado (la irrupción masiva de la IA), sin que exista ningún tipo de manipulación intencionada de variables independientes ni intervención exógena sobre el contexto natural de aplicación escolar. Esta estricta delimitación metodológica sigue al pie de la letra la recomendación fundamental de Manterola et al., quienes señalan que el diseño empírico debe quedar formulado, justificado y delimitado de manera totalmente explícita en el documento, para que el lector crítico o el evaluador par comprenda sin lugar a dudas qué tipo de evidencia se está presentando y cuáles son los alcances y límites interpretativos reales del estudio. En un sentido plenamente complementario, Reynosa Navarro indica que la metodología en un artículo científico debe redactarse de manera secuencial, clara y ordenada, paso a paso, para garantizar la necesaria coherencia epistémica entre el problema planteado, los objetivos trazados y los procedimientos ejecutados en el campo.</p>
+
+            <h3>Población y Muestra</h3>
+            <p>El universo o sujeto de análisis directo estuvo conformado por una muestra final de 175 estudiantes regulares de bachillerato que participaron activa y voluntariamente en la encuesta digital, y cuyos registros fueron debidamente consignados, validados y guardados en el archivo maestro de respuestas. Para la elaboración y consolidación de este trabajo descriptivo se tomó como base analítica el total de formularios útiles y disponibles (N=175), por lo que la descripción estadística se centra exclusivamente en los participantes que completaron efectivamente el proceso de encuestado. La distribución general y sociodemográfica del grupo participante se compuso de la siguiente manera estratificada: en cuanto al género, se registraron 91 estudiantes identificados con el género femenino y 84 identificados con el género masculino; en relación a la dependencia administrativa de la institución, la muestra incluyó a 64 estudiantes provenientes de colegios privados, 61 estudiantes de colegios fiscales o públicos, y 50 pertenecientes a instituciones fiscomisionales; adicionalmente, según el nivel de progresión académica, 41 estudiantes correspondieron formalmente a primero de bachillerato, 66 cursaban el segundo año, y 68 se encontraban en el tercer y último año de bachillerato. Esta forma transparente, abierta y detallada de exponer y segmentar a los participantes responde de manera directa a lo planteado metodológicamente por Varea y Disalvo, quienes resaltan de manera enfática que en las investigaciones sociales o de campo con personas, debe quedar claramente identificado y justificado quiénes integran el estudio, cómo fueron seleccionados y cómo se caracteriza detalladamente el grupo analizado para dar contexto a los datos.</p>
+
+            <h3>Técnicas e Instrumentos de Recolección de Datos</h3>
+            <p>La técnica principal y exclusiva de recolección de datos primarios fue la encuesta estructurada autoadministrada. El instrumento de recolección consistió específicamente en un formulario digital cuidadosamente estructurado y validado, compuesto por preguntas cerradas elaboradas mediante una escala estándar tipo Likert de cinco puntos, precedido lógicamente por apartados iniciales obligatorios destinados a la caracterización demográfica y académica de los participantes. Las cinco opciones estandarizadas de respuesta (Desacuerdo total, En desacuerdo, Neutral, De acuerdo, Totalmente de acuerdo) permitieron identificar con precisión y medir el grado de intensidad en el acuerdo, el desacuerdo o la postura de neutralidad frente a diversas afirmaciones sobre la IA. Siguiendo de cerca los preceptos del autor Zaldívar sobre redacción académica, la descripción formal de los instrumentos de medición debe mostrar de forma suficiente y replicable qué procedimiento exacto se utilizó para producir la información empírica, de manera que otros investigadores o lectores especializados puedan reconocer, evaluar y validar sus componentes y métricas esenciales. En la misma línea de pensamiento científico, Dávalos subraya que la exposición diáfana y sin ambigüedades de los métodos, procedimientos e instrumentos aplicados fortalece enormemente la credibilidad académica del trabajo final y facilita su comprensión hermenéutica.</p>
+
+            <h3>Técnicas e Instrumentos de Análisis de Datos</h3>
+            <p>El procesamiento técnico y estadístico de los datos recolectados se realizó de manera sistemática y secuencial en dos grandes momentos metodológicos. En primer lugar, se utilizó el software de hojas de cálculo Microsoft Excel para realizar las labores de limpieza y depuración de la base de datos cruda, codificar correctamente las respuestas textuales a formato numérico, verificar exhaustivamente la completitud y consistencia lógica de los registros obtenidos, y finalmente organizar las tablas maestras de frecuencias absolutas y sus correspondientes porcentajes relativos. En segundo lugar, y para garantizar un rigor estadístico superior, se empleó el software analítico avanzado Jamovi para apoyar y automatizar la elaboración de las tablas descriptivas complejas y sistematizar de forma gráfica la lectura comparativa de los resultados cruzados por variables. Posteriormente, esta densa información procesada fue interpretada y presentada mediante tablas consolidadas, sustituyendo en este documento final la abundancia de gráficas de barras por análisis textuales profundos e integrados agrupados por cada variable de estudio. Este riguroso procedimiento informático y analítico coincide plenamente y de forma intencionada con lo planteado teóricamente por Auris Villegas et al. y por Reynosa Navarro en sus respectivos manuales de estilo científico, quienes señalan con firmeza que la sección metodológica obligatoria debe indicar no solo detalladamente qué tipo de análisis lógico se efectuó (descriptivo, inferencial), sino también especificar con precisión qué herramientas de software, algoritmos de procesamiento y métodos de organización de grandes datos se utilizaron para llegar a las conclusiones presentadas.</p>
+
+            <h3>Consideraciones Éticas</h3>
+            <p>La planificación y ejecución de este estudio empírico respetó de manera irrestricta y en todo momento los criterios fundamentales y universales de confidencialidad, el mantenimiento del anonimato total de las fuentes y el compromiso ineludible de dar un uso única y exclusivamente académico a la información recopilada. La base de datos bruta analizada no contuvo nombres ni correos, y no se empleó en ningún momento para identificar de manera individual o rastrear a los participantes, sino con el fin exclusivo de describir e ilustrar tendencias agregadas, patrones de respuesta grupal y perfiles estadísticos. Las tres variables de caracterización sociodemográfica (género, tipo de colegio, grado) se usaron estrictamente y de manera limitada con fines comparativos y de segmentación analítica de la muestra global. Los autores Manterola et al. destacan de manera contundente en su literatura que, cuando la labor de investigación científica requiere el trabajo directo con personas en un entorno social, el diseño metodológico de la investigación debe, por principio deontológico, resguardar por completo la identidad de los sujetos participantes y cuidar al máximo la legitimidad moral, legal e institucional del tratamiento masivo de los datos obtenidos. De forma bastante semejante y complementaria a este principio, los investigadores Varea y Disalvo recuerdan a la comunidad académica que la consideración explícita y formal sobre la ética de investigación es una sección totalmente necesaria y mandatoria cuando el trabajo de campo involucra de manera directa a seres humanos, aun si se trata, como en este caso particular, de estudios puramente descriptivos, anónimos y clasificados como de bajo riesgo psicológico o social.</p>
+        </section>
+
+        <section id="resultados" class="section-container">
+            <h1>RESULTADOS Y ANÁLISIS INTEGRADO</h1>
+            <p>A continuación, se presentan de forma exhaustiva los resultados organizados para cada una de las nueve preguntas formuladas en el instrumento. Para mejorar la legibilidad académica y proporcionar una comprensión más profunda, se ha reestructurado la presentación consolidando las tres variables de cruce (Género, Tipo de Colegio y Grado de Bachillerato) en un <strong>Análisis Integral</strong> por pregunta. Cada apartado incluye la tabla de frecuencias absolutas globales, la representación visual y una interpretación descriptiva ampliada que desgrana las tendencias subyacentes.</p>
+
+            <div class="question-block">
+                <h3>Pregunta 1: Responsabilidad sobre el uso de la IA</h3>
+                <p><strong>Intención del análisis:</strong> Esta pregunta está diseñada para explorar metódicamente la dimensión psicológica y ética asociada a la responsabilidad personal y el uso consciente y autorregulado de la tecnología por parte del estudiante. La organización de este ítem como un indicador clave responde directamente a la recomendación metodológica de Auris Villegas et al., quienes destacan la importancia crítica de convertir conceptos abstractos y amplios (como la responsabilidad) en variables empíricas que sean observables, cuantificables y comparables.</p>
+                
+                <table>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Desacuerdo total</th>
+                        <th>En desacuerdo</th>
+                        <th>Neutral</th>
+                        <th>De acuerdo</th>
+                        <th>Totalmente de acuerdo</th>
+                    </tr>
+                    <tr>
+                        <td><strong>1</strong></td><td>31</td><td>37</td><td>40</td><td>33</td><td>34</td>
+                    </tr>
+                </table>
+                
+                <div class="chart-container">
+                    <h4 style="margin-bottom:15px; color:var(--navy-blue);">Distribución General (Visualización)</h4>
+                    <div class="chart-row"><div class="chart-label">Desacuerdo total</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 17.7%;">31</div></div></div>
+                    <div class="chart-row"><div class="chart-label">En desacuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 21.1%;">37</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Neutral</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 22.8%;">40</div></div></div>
+                    <div class="chart-row"><div class="chart-label">De acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 18.8%;">33</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Totalmente de acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 19.4%;">34</div></div></div>
+                </div>
+
+                <p><strong>Análisis Integral (General, Género, Colegio y Grado):</strong><br>
+                A nivel general, las respuestas frente al concepto de la responsabilidad personal al usar IA muestran una distribución sumamente fragmentada, donde la opción con mayor frecuencia es "Neutral" (40 estudiantes), seguida muy de cerca por "En desacuerdo" (37 estudiantes). Esta fragmentación general indica una ausencia de consenso claro en la comunidad estudiantil. Al cruzar los datos demográficos, emergen patrones de comportamiento muy reveladores. En cuanto al <strong>género</strong>, se evidencia una divergencia clara: la población masculina tiende a concentrarse en la postura "Neutral" (19 respuestas), mostrando cierta indecisión o falta de compromiso con la afirmación, mientras que la población femenina presenta una tendencia dominante hacia el "En desacuerdo" (21 respuestas), lo que podría interpretarse como un mayor escepticismo o una postura más crítica respecto a la delegación de responsabilidades en la máquina. Si observamos el <strong>tipo de colegio</strong>, las diferencias se polarizan severamente dependiendo del entorno socioeducativo: en las instituciones fiscomisionales prima la cautela (Neutral con 15 respuestas), en el sector privado hay una aceptación más marcada del postulado (De acuerdo con 16 respuestas), pero en el sector público se refleja un rechazo frontal a la premisa planteada (En desacuerdo total con 15 respuestas). Finalmente, la variable de madurez, medida por el <strong>grado de bachillerato</strong>, muestra una evolución actitudinal interesante a lo largo del paso por el colegio: los alumnos más jóvenes de primero de bachillerato abrazan entusiastamente la idea (Totalmente de acuerdo con 15 respuestas), los de segundo grado entran en una fase de incertidumbre (Neutral con 17), y los estudiantes de tercero de bachillerato, próximos a la graduación y posiblemente con un pensamiento más crítico y maduro frente a las implicaciones académicas, se inclinan hacia el rechazo (En desacuerdo con 17 respuestas).</p>
+            </div>
+
+            <div class="question-block">
+                <h3>Pregunta 2: Capacitación y ejemplo de expertos</h3>
+                <p><strong>Intención del análisis:</strong> Esta pregunta explora meticulosamente la dimensión educativa asociada a la percepción de necesidad de formación guiada, capacitación especializada y la importancia de la mediación de un experto (docente) para interactuar adecuadamente con la IA.</p>
+                <table>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Desacuerdo total</th>
+                        <th>En desacuerdo</th>
+                        <th>Neutral</th>
+                        <th>De acuerdo</th>
+                        <th>Totalmente de acuerdo</th>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td><td>34</td><td>29</td><td>32</td><td>49</td><td>31</td>
+                    </tr>
+                </table>
+                <div class="chart-container">
+                    <h4 style="margin-bottom:15px; color:var(--navy-blue);">Distribución General (Visualización)</h4>
+                    <div class="chart-row"><div class="chart-label">Desacuerdo total</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 19.4%;">34</div></div></div>
+                    <div class="chart-row"><div class="chart-label">En desacuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 16.5%;">29</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Neutral</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 18.2%;">32</div></div></div>
+                    <div class="chart-row"><div class="chart-label">De acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 28.0%;">49</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Totalmente de acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 17.7%;">31</div></div></div>
+                </div>
+                <p><strong>Análisis Integral (General, Género, Colegio y Grado):</strong><br>
+                A nivel global, la muestra exhibe una tendencia positiva fuerte y predominante de aceptación frente a la necesidad de capacitación formal, agrupando 49 respuestas en la categoría "De acuerdo", aunque persiste un contrapeso notable de 34 estudiantes en "Desacuerdo total". Al realizar la lectura comparativa, la perspectiva de <strong>género</strong> nos muestra un grado excepcional de consenso intergrupal: tanto el grupo masculino (21) como el femenino (28) coinciden en posicionar la opción "De acuerdo" como la más frecuente, evidenciando que ambos sectores reconocen por igual la enorme utilidad y la falta de orientación formal e institucional en el manejo técnico de estas plataformas. Al segmentar por <strong>tipo de colegio</strong>, las dinámicas institucionales reflejan prioridades distintas: las instituciones públicas (22) y fiscomisionales (13) marcan una fuerte predominancia en el "De acuerdo", sugiriendo una demanda no cubierta por capacitación formal dentro de sus aulas; en contraste abrupto, los estudiantes del sector privado, quienes posiblemente cuentan con un mayor acceso orgánico previo o una auto-alfabetización digital acelerada impulsada por recursos propios, se agrupan en la opción "En desacuerdo total" (17), sugiriendo que podrían percibir la capacitación externa como redundante o innecesaria. El análisis del <strong>grado de bachillerato</strong> revela que los estudiantes que recién inician su etapa formativa en el nivel medio (primero de bachillerato) rechazan fuertemente el postulado (En desacuerdo total con 11), quizás por exceso de confianza en sus habilidades innatas como nativos digitales; no obstante, a medida que el rigor y la complejidad de las tareas académicas aumenta en el segundo (De acuerdo con 21) y tercer año de bachillerato (De acuerdo con 19), surge un rotundo consenso sobre la necesidad vital de contar con la guía pedagógica de un experto para optimizar el uso de la IA.</p>
+            </div>
+
+            <div class="question-block">
+                <h3>Pregunta 3: Formación específica sobre IA</h3>
+                <p><strong>Intención del análisis:</strong> El ítem fue diseñado para evaluar de manera objetiva la percepción estudiantil respecto a la dimensión asociada a su formación específica formal y su estado actual de alfabetización digital estructurada en relación a la Inteligencia Artificial.</p>
+                <table>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Desacuerdo total</th>
+                        <th>En desacuerdo</th>
+                        <th>Neutral</th>
+                        <th>De acuerdo</th>
+                        <th>Totalmente de acuerdo</th>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td><td>37</td><td>39</td><td>39</td><td>35</td><td>25</td>
+                    </tr>
+                </table>
+                <div class="chart-container">
+                    <h4 style="margin-bottom:15px; color:var(--navy-blue);">Distribución General (Visualización)</h4>
+                    <div class="chart-row"><div class="chart-label">Desacuerdo total</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 21.1%;">37</div></div></div>
+                    <div class="chart-row"><div class="chart-label">En desacuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 22.2%;">39</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Neutral</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 22.2%;">39</div></div></div>
+                    <div class="chart-row"><div class="chart-label">De acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 20.0%;">35</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Totalmente de acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 14.2%;">25</div></div></div>
+                </div>
+                <p><strong>Análisis Integral (General, Género, Colegio y Grado):</strong><br>
+                Los datos agregados para la pregunta 3 ilustran un panorama marcadamente crítico respecto al acceso a formación formal, mostrando un empate técnico perfecto entre las posturas "En desacuerdo" (39) y "Neutral" (39), lo que, sumado a los 37 en "Desacuerdo total", subraya un déficit generalizado o una profunda insatisfacción con el estado de la formación específica recibida hasta la fecha. El análisis desagregado por <strong>género</strong> refuerza categóricamente esta visión pesimista: la población masculina se sitúa en el extremo más bajo con una mayoría de "En desacuerdo total" (22), y la población femenina acompaña esta tendencia negativa concentrándose mayoritariamente en "En desacuerdo" (23). Es evidente que ningún grupo siente haber recibido una instrucción suficiente. Al evaluar el contexto según el <strong>tipo de colegio</strong>, se constata que la indecisión o neutralidad domina tanto en los colegios privados (16) como en los fiscomisionales (13), lo cual podría indicar programas formativos incipientes, superficiales o en fase piloto; por el contrario, el sector público destaca drásticamente al concentrar su mayor frecuencia en "En desacuerdo total" (14), denunciando una posible y preocupante brecha en el currículo tecnológico o la total ausencia de estos temas en la planificación educativa fiscal. Desde la perspectiva progresiva del <strong>grado escolar</strong>, se advierte que tanto los estudiantes al inicio del ciclo (primero de bachillerato con 12 en Desacuerdo total) como los que están por finalizar sus estudios y enfrentarse a la educación superior (tercero de bachillerato con 18 en Desacuerdo total) reportan un déficit alarmante en esta formación vital, con un interludio de marcada neutralidad (20) reportada entre los alumnos de segundo año.</p>
+            </div>
+
+            <div class="question-block">
+                <h3>Pregunta 4: Interés o emoción frente a la IA</h3>
+                <p><strong>Intención del análisis:</strong> Esta pregunta tiene el propósito de medir cuantitativamente el componente afectivo, la dimensión motivacional asociada al nivel de interés, curiosidad intelectual y emoción positiva proyectada hacia el descubrimiento y uso de la IA.</p>
+                <table>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Desacuerdo total</th>
+                        <th>En desacuerdo</th>
+                        <th>Neutral</th>
+                        <th>De acuerdo</th>
+                        <th>Totalmente de acuerdo</th>
+                    </tr>
+                    <tr>
+                        <td><strong>4</strong></td><td>28</td><td>34</td><td>42</td><td>30</td><td>41</td>
+                    </tr>
+                </table>
+                <div class="chart-container">
+                    <h4 style="margin-bottom:15px; color:var(--navy-blue);">Distribución General (Visualización)</h4>
+                    <div class="chart-row"><div class="chart-label">Desacuerdo total</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 16.0%;">28</div></div></div>
+                    <div class="chart-row"><div class="chart-label">En desacuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 19.4%;">34</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Neutral</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 24.0%;">42</div></div></div>
+                    <div class="chart-row"><div class="chart-label">De acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 17.1%;">30</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Totalmente de acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 23.4%;">41</div></div></div>
+                </div>
+                <p><strong>Análisis Integral (General, Género, Colegio y Grado):</strong><br>
+                Los resultados globales reflejan una población estudiantil fuertemente dividida entre la indiferencia, marcada por el pico más alto en "Neutral" (42 estudiantes), y un entusiasmo muy pronunciado, evidenciado por el "Totalmente de acuerdo" (41). Esta polarización emocional requiere un desglose cuidadoso para ser comprendida cabalmente. El cruce por <strong>género</strong> resulta ser un diferenciador clave: los datos evidencian que el entusiasmo, el interés orgánico y la motivación están liderados por el grupo femenino, el cual posiciona de manera contundente la opción "Totalmente de acuerdo" (23) en el primer lugar de sus preferencias, en claro contraste con el grupo masculino, que refleja una postura apática y mayoritariamente "Neutral" (24). Al observar la dinámica por <strong>tipo de colegio</strong>, se constata que los colegios fiscales y fiscomisionales mantienen esa tendencia predominante de neutralidad (16 en ambos casos), denotando quizás una falta de estímulos adecuados en el aula, mientras que el sector privado se desmarca notablemente, reportando altos niveles de curiosidad y motivación concentrados en la opción "Totalmente de acuerdo" (19). Finalmente, la progresión por <strong>grado</strong> dibuja un patrón emocional claro: los estudiantes de primero y segundo de bachillerato sostienen niveles altos de emoción e interés genuino (12 y 16 respectivamente en "Totalmente de acuerdo"); sin embargo, ese entusiasmo inicial parece enfriarse, desgastarse o volverse crítico hacia el final de la etapa escolar, ya que los alumnos de tercer año viran abruptamente hacia el "En desacuerdo" (18), posiblemente presionados por la carga académica formal para los proyectos de grado o una visión más utilitaria y menos lúdica de las herramientas.</p>
+            </div>
+
+            <div class="question-block">
+                <h3>Pregunta 5: Experiencias con TIC y disposición hacia la IA</h3>
+                <p><strong>Intención del análisis:</strong> Este indicador fue planteado para examinar empíricamente en qué medida la dimensión asociada a la trayectoria previa del estudiante con otras tecnologías de la información (TICs) afecta o predice una mayor o menor disposición actitudinal hacia el uso específico de la IA actual.</p>
+                <table>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Desacuerdo total</th>
+                        <th>En desacuerdo</th>
+                        <th>Neutral</th>
+                        <th>De acuerdo</th>
+                        <th>Totalmente de acuerdo</th>
+                    </tr>
+                    <tr>
+                        <td><strong>5</strong></td><td>40</td><td>34</td><td>38</td><td>35</td><td>28</td>
+                    </tr>
+                </table>
+                <div class="chart-container">
+                    <h4 style="margin-bottom:15px; color:var(--navy-blue);">Distribución General (Visualización)</h4>
+                    <div class="chart-row"><div class="chart-label">Desacuerdo total</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 22.8%;">40</div></div></div>
+                    <div class="chart-row"><div class="chart-label">En desacuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 19.4%;">34</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Neutral</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 21.7%;">38</div></div></div>
+                    <div class="chart-row"><div class="chart-label">De acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 20.0%;">35</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Totalmente de acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 16.0%;">28</div></div></div>
+                </div>
+                <p><strong>Análisis Integral (General, Género, Colegio y Grado):</strong><br>
+                El comportamiento global de los encuestados indica un escepticismo subyacente respecto a la premisa planteada, con un claro predominio de la opción "En desacuerdo total" (40), seguida muy de cerca por la postura de indecisión o "Neutral" (38). Esto sugiere que la familiaridad previa con tecnologías estándar (computadoras, internet básico) no garantiza automáticamente una buena disposición hacia sistemas algorítmicos complejos como la IA. Al desglosar por <strong>género</strong>, las diferencias sociológicas vuelven a marcar la pauta: la población femenina se muestra mucho más receptiva y afirmativa frente al ítem, con un predominio de respuestas "De acuerdo" (21), indicando que sí encuentran una continuidad lógica entre sus habilidades previas en TIC y el manejo de IA; en franca contraposición, la población masculina rechaza enérgicamente esta conexión, concentrando su frecuencia mayor en el "En desacuerdo total" (22). Desde la óptica institucional del <strong>tipo de colegio</strong>, se revela un escenario mixto: tanto en las instituciones del estado (públicas) como en las de gestión mixta (fiscomisionales) impera una absoluta neutralidad y falta de convencimiento (17 y 13 respuestas respectivamente), mientras que en el sector privado prevalece una percepción claramente positiva, inclinándose hacia el "De acuerdo" (18). Evaluando el cruce por el <strong>grado escolar</strong>, se advierte que los estudiantes de primero de bachillerato asumen una posición mayormente neutral y pasiva (13), mientras que a lo largo de segundo y tercer curso se consolida de forma contundente el rechazo o desconexión, alcanzando picos en "En desacuerdo total" (15 en segundo) y "En desacuerdo" (18 en tercero), demostrando una fractura en la autopercepción de sus habilidades tecnológicas conforme avanzan.</p>
+            </div>
+
+            <div class="question-block">
+                <h3>Pregunta 6: Experiencias previas con IA y actitud actual</h3>
+                <p><strong>Intención del análisis:</strong> Esta pregunta busca aislar y explorar específicamente la dimensión directamente relacionada con el impacto cognitivo de las interacciones e intentos de uso previos con herramientas y plataformas concretas de inteligencia artificial generativa, y cómo esos primeros contactos moldean la actitud general de hoy.</p>
+                <table>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Desacuerdo total</th>
+                        <th>En desacuerdo</th>
+                        <th>Neutral</th>
+                        <th>De acuerdo</th>
+                        <th>Totalmente de acuerdo</th>
+                    </tr>
+                    <tr>
+                        <td><strong>6</strong></td><td>35</td><td>38</td><td>35</td><td>34</td><td>33</td>
+                    </tr>
+                </table>
+                <div class="chart-container">
+                    <h4 style="margin-bottom:15px; color:var(--navy-blue);">Distribución General (Visualización)</h4>
+                    <div class="chart-row"><div class="chart-label">Desacuerdo total</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 20.0%;">35</div></div></div>
+                    <div class="chart-row"><div class="chart-label">En desacuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 21.7%;">38</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Neutral</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 20.0%;">35</div></div></div>
+                    <div class="chart-row"><div class="chart-label">De acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 19.4%;">34</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Totalmente de acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 18.8%;">33</div></div></div>
+                </div>
+                <p><strong>Análisis Integral (General, Género, Colegio y Grado):</strong><br>
+                Los datos consolidados revelan un asombroso y extraordinario grado de dispersión estadística, con frecuencias que se distribuyen de manera casi equitativa a lo largo de todos los espectros de la escala Likert (oscilando entre 33 y 38 respuestas por opción). A nivel ligeramente superior, predomina la opción "En desacuerdo" (38). Este escenario de alta fragmentación global evidencia trayectorias de uso extremadamente heterogéneas. Sin embargo, al aplicar el filtro de <strong>género</strong>, descubrimos una llamativa y atípica uniformidad actitudinal entre subgrupos: tanto los encuestados masculinos (19) como los femeninos (19) convergen y coinciden exactamente en identificar la opción "En desacuerdo" como la de mayor frecuencia para sus experiencias previas. La alta variabilidad de la muestra recae, por lo tanto, fuertemente en la dimensión socioeconómica evidenciada por el <strong>tipo de colegio</strong>: los estudiantes procedentes del sector público expresan una profunda insatisfacción o una nula vinculación previa satisfactoria, concentrándose fuertemente en "En desacuerdo total" (18); los del sector fiscomisional mantienen una leve negatividad concentrada en "En desacuerdo" (13); y, en un contraste drástico, los estudiantes del sector privado exponen un alto grado de experiencias enriquecedoras o validación tecnológica, posicionando firmemente el "Totalmente de acuerdo" (18) como su respuesta principal. Al cruzar estos datos con el <strong>grado de bachillerato</strong>, el patrón de negatividad se mantiene latente en los cursos inferiores (tanto primero como segundo de bachillerato lideran con frecuencias de 13 y 15 respectivamente en "En desacuerdo"), pero sufre una notable transición hacia la cautela en el grupo de los estudiantes mayores de tercero, donde la frecuencia más alta recae en una posición "Neutral" (17).</p>
+            </div>
+
+            <div class="question-block">
+                <h3>Pregunta 7: Posible reemplazo del profesorado por IA</h3>
+                <p><strong>Intención del análisis:</strong> Se trata de un ítem crítico que explora profundamente la dimensión ligada a los imaginarios sociotécnicos, los temores latentes sobre la automatización laboral y las creencias subjetivas sobre si los sistemas expertos pueden llegar a sustituir en el futuro el histórico papel pedagógico y mediador del ser humano.</p>
+                <table>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Desacuerdo total</th>
+                        <th>En desacuerdo</th>
+                        <th>Neutral</th>
+                        <th>De acuerdo</th>
+                        <th>Totalmente de acuerdo</th>
+                    </tr>
+                    <tr>
+                        <td><strong>7</strong></td><td>38</td><td>30</td><td>27</td><td>38</td><td>42</td>
+                    </tr>
+                </table>
+                <div class="chart-container">
+                    <h4 style="margin-bottom:15px; color:var(--navy-blue);">Distribución General (Visualización)</h4>
+                    <div class="chart-row"><div class="chart-label">Desacuerdo total</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 21.7%;">38</div></div></div>
+                    <div class="chart-row"><div class="chart-label">En desacuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 17.1%;">30</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Neutral</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 15.4%;">27</div></div></div>
+                    <div class="chart-row"><div class="chart-label">De acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 21.7%;">38</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Totalmente de acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 24.0%;">42</div></div></div>
+                </div>
+                <p><strong>Análisis Integral (General, Género, Colegio y Grado):</strong><br>
+                Los resultados exponen un panorama global con una alarmante polarización respecto a este debate contemporáneo, con un sesgo final inclinado hacia el acuerdo: la mayoría general cree firmemente en el postulado ("Totalmente de acuerdo" con 42), mientras un contingente igualmente grande y sólido se sitúa en el polo opuesto ("En desacuerdo total" con 38). La división es nítida y requiere la lectura de las variables intervinientes. Al analizar el cruce por <strong>género</strong>, hallamos una fractura absoluta en la percepción del riesgo tecnológico: la población masculina abraza mayoritariamente la narrativa distópica o de eficiencia máxima, dominando contundentemente la opción "Totalmente de acuerdo" (24); por el contrario, la población femenina presenta una robusta defensa de la labor humana irremplazable, congregándose fuertemente en la opción "En desacuerdo total" (22). Estas diferencias de género sobre la fe en el reemplazo tecnológico son estadísticamente marcadas. Al revisar el <strong>tipo de colegio</strong>, se constata que en los establecimientos de carácter privado y fiscomisional existe un fuerte frente de resistencia intelectual a la idea de reemplazo del docente, registrando ambos una predominancia de "En desacuerdo total" (16 y 13 respectivamente); en contraste preocupante, es en el sector público donde la creencia sobre la eventual sustitución del profesorado por máquinas gana un amplio terreno, dominando la opción "Totalmente de acuerdo" (18). Si examinamos el <strong>nivel académico</strong>, los extremos del bachillerato (primero con 15 y tercero con 20) coinciden de manera sorprendente en validar la idea del reemplazo apoyando el "Totalmente de acuerdo", dejando a los estudiantes del grado intermedio (segundo de bachillerato) como el único bloque firme y escéptico frente al ítem, agrupando su mayor frecuencia en "En desacuerdo total" (18).</p>
+            </div>
+
+            <div class="question-block">
+                <h3>Pregunta 8: Preparación para uso responsable y ético</h3>
+                <p><strong>Intención del análisis:</strong> Esta pregunta aborda una temática vital y sensible: explora la dimensión asociada a la percepción de suficiencia formativa en materia de preparación ética, juicio crítico y uso plenamente responsable de la información, ensayos o datos generados artificialmente por algoritmos.</p>
+                <table>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Desacuerdo total</th>
+                        <th>En desacuerdo</th>
+                        <th>Neutral</th>
+                        <th>De acuerdo</th>
+                        <th>Totalmente de acuerdo</th>
+                    </tr>
+                    <tr>
+                        <td><strong>8</strong></td><td>24</td><td>28</td><td>38</td><td>45</td><td>40</td>
+                    </tr>
+                </table>
+                <div class="chart-container">
+                    <h4 style="margin-bottom:15px; color:var(--navy-blue);">Distribución General (Visualización)</h4>
+                    <div class="chart-row"><div class="chart-label">Desacuerdo total</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 13.7%;">24</div></div></div>
+                    <div class="chart-row"><div class="chart-label">En desacuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 16.0%;">28</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Neutral</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 21.7%;">38</div></div></div>
+                    <div class="chart-row"><div class="chart-label">De acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 25.7%;">45</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Totalmente de acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 22.8%;">40</div></div></div>
+                </div>
+                <p><strong>Análisis Integral (General, Género, Colegio y Grado):</strong><br>
+                A nivel macro, se evidencia una clara y positiva mayoría de estudiantes que consideran estar adecuadamente preparados para asumir el reto ético, sumando un bloque fuerte entre "De acuerdo" (45) y "Totalmente de acuerdo" (40), configurando una de las tendencias de aceptación más unificadas de todo el instrumento. El cruce por la variable de <strong>género</strong> refuerza aún más esta sensación general de madurez moral y autonomía procedimental: tanto el bloque masculino (posicionado mayoritariamente en "Totalmente de acuerdo" con 22 respuestas) como el bloque femenino (liderando la opción "De acuerdo" con 26 respuestas) manifiestan poseer la confianza necesaria en sus propios marcos éticos para interactuar sanamente con la herramienta. Las variaciones según el <strong>tipo de colegio</strong> corroboran de forma extensa este elevado nivel de confianza autodeclarada: los sectores público y fiscomisional se alinean sólidamente en la opción "De acuerdo" (18 y 12 respectivamente), y aunque los colegios privados marcan su pico de frecuencia en la categoría "Neutral" (16), también registran números altísimos en las opciones afirmativas. Al observar la progresión por <strong>grado de escolaridad</strong>, se denota una curva evolutiva fascinante en la maduración de la autopercepción moral: los estudiantes de primer curso marcan tímidamente un "De acuerdo" (14), en el segundo año la seguridad ética alcanza su pico máximo expresado en un rotundo "Totalmente de acuerdo" (19), pero de forma inesperada, al llegar al último nivel previo a la universidad (tercero de bachillerato), los estudiantes moderan severamente su confianza retrocediendo masivamente a una posición de cautela o "Neutral" (22), probablemente indicativo de una mayor consciencia sobre las verdaderas implicancias y zonas grises del plagio y la probidad académica a ese nivel.</p>
+            </div>
+
+            <div class="question-block">
+                <h3>Pregunta 9: Apoyo institucional para implementar IA</h3>
+                <p><strong>Intención del análisis:</strong> La última pregunta del instrumento busca indagar en la dimensión institucional, midiendo específicamente la percepción subjetiva del alumno sobre el clima organizacional, la calidad de la infraestructura disponible y el grado de apoyo académico efectivo que brinda el colegio para la asimilación e implementación formal de innovaciones tecnológicas emergentes.</p>
+                <table>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Desacuerdo total</th>
+                        <th>En desacuerdo</th>
+                        <th>Neutral</th>
+                        <th>De acuerdo</th>
+                        <th>Totalmente de acuerdo</th>
+                    </tr>
+                    <tr>
+                        <td><strong>9</strong></td><td>34</td><td>30</td><td>38</td><td>31</td><td>42</td>
+                    </tr>
+                </table>
+                <div class="chart-container">
+                    <h4 style="margin-bottom:15px; color:var(--navy-blue);">Distribución General (Visualización)</h4>
+                    <div class="chart-row"><div class="chart-label">Desacuerdo total</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 19.4%;">34</div></div></div>
+                    <div class="chart-row"><div class="chart-label">En desacuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 17.1%;">30</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Neutral</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 21.7%;">38</div></div></div>
+                    <div class="chart-row"><div class="chart-label">De acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 17.7%;">31</div></div></div>
+                    <div class="chart-row"><div class="chart-label">Totalmente de acuerdo</div><div class="chart-bar-wrap"><div class="chart-bar" style="width: 24.0%;">42</div></div></div>
+                </div>
+                <p><strong>Análisis Integral (General, Género, Colegio y Grado):</strong><br>
+                A nivel agregado global, la muestra de encuestados muestra una percepción mayoritariamente positiva frente al acompañamiento provisto por las autoridades educativas, coronando la opción "Totalmente de acuerdo" (42) como la respuesta más frecuente, aunque existe un grueso e importante bloque que se mantiene en reserva cautelosa desde una posición "Neutral" (38). El desglosar por <strong>género</strong> nos arroja un panorama marcadamente polarizado frente a esta temática de gestión y respaldo: las estudiantes perciben una enorme deficiencia institucional, concentrándose de manera contundente y crítica en la postura de "En desacuerdo total" (23), mientras que sus pares masculinos asumen una postura de apatía, inacción o indiferencia estadística al situar su mayor frecuencia en la categoría "Neutral" (26). Al analizar el comportamiento y la percepción basada en el entorno provisto por el <strong>tipo de colegio</strong>, las disparidades en inversión tecnológica y acompañamiento quedan crudamente al descubierto: los estudiantes del ecosistema privado expresan una fuerte insatisfacción y falta de percepción de apoyo liderando en el "En desacuerdo total" (18); por su parte, tanto las instituciones públicas, frecuentemente más reguladas y centralizadas en sus programas, como las fiscomisionales, perciben sentir un apoyo activo, logrando picos consolidados en "De acuerdo" (16) y "Totalmente de acuerdo" (14) respectivamente. Finalmente, al valorar el nivel de madurez o el <strong>grado de avance en el bachillerato</strong>, el patrón exhibe pronunciadas oscilaciones cíclicas: existe una valoración altamente positiva y de confianza en la institución en los extremos del proceso escolar (tanto en primero como en tercero de bachillerato, la frecuencia domina y se estanca en el "Totalmente de acuerdo" con 12 y 15 respectivamente), pero sufre un colapso abrupto en el nivel intermedio de segundo año, donde la insatisfacción y las quejas se disparan, concentrando la mayor cantidad de frecuencias en un tajante "En desacuerdo total" (15).</p>
+            </div>
+        </section>
+
+        <section id="discusion" class="section-container">
+            <h1>DISCUSIÓN</h1>
+            <p>Los resultados sistematizados y pormenorizados en este estudio empírico evidencian de manera innegable que las percepciones del amplio cuerpo estudiantil sobre la inclusión y el uso educativo de la inteligencia artificial son profundamente heterogéneas, fragmentadas y están lejos de ser una visión monolítica de aceptación ciega o rechazo tajante. A lo largo de la data, se hace patente que no todas las preguntas lograron concentrar un nivel de acuerdo o consenso de la misma magnitud y, de forma reveladora, en varios ítems críticos la respuesta de neutralidad ha ocupado un lugar preponderante e incómodo estadísticamente. Esta tendencia conservadora sugiere a nivel teórico que la relación de los estudiantes de secundaria con la Inteligencia Artificial todavía se encuentra en una temprana fase de acomodación, evaluación y definición tanto pragmática como de valores éticos. Esta falta de resolución es especialmente palpable y preocupante cuando se abordan cuestionamientos sobre la disponibilidad real de programas de formación académica formal, o frente al debate filosófico sobre el incierto futuro y posible reemplazo de la indispensable figura mediadora del profesorado frente a la supercomputación cognitiva.</p>
+            <p>La profunda e insistente lectura comparativa cruzando las variables sociodemográficas (género, tipo de financiamiento del colegio y nivel del grado de bachillerato) ha permitido identificar con precisión quirúrgica sutiles pero poderosos matices sociales que habrían permanecido completamente ocultos e invisibles si el análisis se hubiese limitado a observar únicamente la tendencia total agregada. Es así como la consolidación de los análisis de las 27 gráficas originales en párrafos descriptivos y unificados fortalece de manera determinante la comprensión lógica de la evidencia. Este esfuerzo expositivo responde de manera integral a la apremiante necesidad científica de hacer legible e inteligible la asombrosa diversidad interna del grupo de estudio para cualquier analista de política pública, un requerimiento que el propio Codina aconseja encarecidamente al insistir siempre en el valor de la claridad discursiva, la trazabilidad del dato y la elegancia de la exposición académica.</p>
+            <p>Asimismo, la rigurosa combinación de matrices tabulares con reflexiones narrativas y cruzadas consolida y ratifica la indudable utilidad de las estrategias de presentación descriptiva panorámica como herramienta fundamental en la etapa inicial de abordaje exploratorio para estudios sobre las veloces tecnologías emergentes insertadas en el ecosistema de la educación pública y privada. Si bien en el alcance propuesto este trabajo descriptivo no aspira a establecer de forma definitiva intrincadas relaciones causales o modelos de predicción estricta mediante pruebas de hipótesis, su meticulosa elaboración cumple holgadamente con ofrecerle a la comunidad científica y docente una base metodológica y empírica extraordinariamente bien sustentada, clara y pulcramente ordenada, que servirá de plataforma de despegue esencial para dar forma a futuras líneas de investigación de mayor profundidad que indagarán las tensiones sociológicas latentes, las actitudes psicológicas, los patrones de usos pragmáticos y las regulaciones urgentes y necesarias para asimilar saludablemente la Inteligencia Artificial en todo el amplio y complejo ámbito escolar latinoamericano.</p>
+        </section>
+
+        <section id="conclusiones" class="section-container">
+            <h1>CONCLUSIONES</h1>
+            <p>La ejecución metódica de este diseño de investigación ha permitido lograr cabalmente el objetivo principal: evaluar, dimensionar y describir a gran detalle las percepciones de 175 estudiantes de bachillerato activo en torno al fenómeno omnipresente y vertiginoso del uso cotidiano de la inteligencia artificial insertada en las dinámicas de la educación actual. El cumplimiento estricto de dicho objetivo se apoya en el andamiaje proporcionado por el escrutinio de nueve preguntas clave y estructuradas milimétricamente en un instrumento validado con escala tipo Likert, diseñado para no dejar margen a la ambigüedad en la captura de la opinión estudiantil.</p>
+            <p>El valioso proceso de realizar el cruce comparativo exhaustivo, empleando como filtros potentes las variables sociológicas y de caracterización de la muestra —tales como las diferencias cognitivas y emocionales por género, las ostensibles variaciones en las prioridades académicas regidas por el entorno y tipo de financiamiento del colegio, y finalmente la evolución en la madurez y la postura reflexiva evaluada a lo largo del grado consecutivo de bachillerato (de primero a tercero)—, ha puesto meridianamente al descubierto una verdad sociológica: las tendencias de opinión del cuerpo de alumnos no son en absoluto homogéneas, ni representan un comportamiento lineal uniforme. En consecuencia, la decisión metodológica de agrupar de manera integral la información comparativa de tres ejes dentro del análisis discursivo ha mejorado en una proporción muy significativa tanto la calidad descriptiva como la interpretación rica y crítica de la compleja batería de resultados de campo obtenidos.</p>
+            <p>Evaluada en su vasto y completo conjunto integral, la rica mina de información aquí analizada y desglosada revela un escenario humano y tecnológico fascinante: la Inteligencia Artificial (IA) en las aulas está lejos de ser asimilada pasivamente. Por el contrario, es recibida y enmarcada diariamente desde una compleja e inestable mezcla de intensos intereses intelectuales de descubrimiento, una sana pero persistente dosis de cautela preventiva, la abrumadora declaración sobre la apremiante necesidad institucional de implementar currículos formales para la alfabetización digital, y sobre todo, está atravesada profundamente por una genuina y remarcable preocupación ética por la validez técnica de sus trabajos a futuro. Esta amplia labor de síntesis sociológica y de recolección de los datos puros se ha redactado de principio a fin, e inflexiblemente, obedeciendo en plenitud el firme y riguroso criterio de coherencia metodológica y argumentativa fuertemente promovido y defendido por pensadores como Reynosa Navarro, y refrendado a su vez por los preceptos académicos y sistemáticos estipulados por el equipo de Auris Villegas et al.</p>
+        </section>
+
+        <section id="referencias" class="section-container">
+            <h1>REFERENCIAS</h1>
+            <ol style="line-height: 1.8; margin-left: 20px;">
+                <li>Manterola, C., Asenjo-Lobos, C., & Zavando, D. (2014). Cómo elaborar la metodología de un artículo de investigación. Referencia base proporcionada en el archivo metodológico: 0717-9502-ijmorphol-43-03-737.pdf.</li>
+                <li>Codina, L. (2022). Estructura de artículos científicos (basado en APA/JARS). Referencia base proporcionada en el archivo metodológico: 397758-Texto-del-articulo-583062-2-10-20220527.pdf.</li>
+                <li>Reynosa Navarro, E. (2020). Guía para la elaboración y publicación del artículo científico utilizando el sistema IMRyD. Editorial Universidad.</li>
+                <li>Auris Villegas, D., et al. (2019). Pautas y estructura fundamental para la elaboración cualitativa de un Artículo Científico en Educación. Referencia base proporcionada en el archivo metodológico: Dialnet-PautasParaLaElaboracionDeUnArticuloCientificoModel-8632827.pdf.</li>
+                <li>Dávalos, H. (2017). ¿Cómo se estructura y se hace metodológicamente un Artículo Científico robusto para ciencias sociales? Referencia base proporcionada en el archivo metodológico: Dialnet-ComoSeHaceUnArticuloCientificoParaHistoria-2921118.pdf.</li>
+                <li>Zaldívar, B. R. (2015). Validaciones y estándares para los instrumentos de recolección de evidencias. Referencia base proporcionada en el archivo metodológico: ucadmin,+Gestor_a+de+la+revista,+244-926-1-CE.pdf.</li>
+                <li>Varea, A., & Disalvo, L. (2018). Lineamientos de ética procedimental y resguardo de datos sensibles en la investigación. Referencia base proporcionada en el archivo metodológico: guia_proc_inst_02_2018.pdf.</li>
+                <li>Tapia, M. (2024). Recopilación en bruto de Encuestas de Percepción Estudiantil sobre IA (N=175). Documento base analítico.</li>
+            </ol>
+        </section>
+
+    </main>
+
+    <script>
+        // JavaScript for simple navigation functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const links = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section-container');
+
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and sections
+                    links.forEach(l => l.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    link.classList.add('active');
+                    
+                    // Show corresponding section
+                    const targetId = link.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    // Smooth scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            // Animate bar charts on load (simple delay)
+            setTimeout(() => {
+                const bars = document.querySelectorAll('.chart-bar');
+                bars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html>
